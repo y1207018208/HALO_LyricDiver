@@ -1,0 +1,5 @@
+# 网易云歌词驱动 运行依赖 (Python 3.9+)
+hidapi>=0.14          # USB HID 通信
+requests>=2.28        # 网易云公共 API
+winsdk>=1.0.0         # Windows SMTC 媒体会话
+PyQt6>=6.4            # 图形面板

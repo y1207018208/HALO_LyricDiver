@@ -1,0 +1,59 @@
+════════════════════════════════════════════════════
+  网易云歌词驱动 — 漫步者花再 Halo PixelBar 使用说明
+════════════════════════════════════════════════════
+
+【是什么】
+在 Windows 上用网易云音乐播放歌曲时,把歌词实时显示到
+Halo PixelBar(深渊字幕音箱)的字幕屏上。官方 TempoHub
+只支持 QQ 音乐,本驱动补充网易云支持。
+
+【怎么用】
+1. USB 连接音箱;
+2. 双击桌面「网易云歌词驱动.exe」(无控制台窗口);
+3. 在网易云音乐(桌面客户端或网页版均可)播放歌曲;
+4. 歌词自动显示,切歌先显示歌名再切换歌词。
+
+【面板功能】
+· 🎵 歌词同步 / 📝 文字 / 🎬 场景 — 三个互斥模式,
+  点哪个就停留在哪个,不会互相覆盖;
+· 自定义文字输入框 — 任意文字发送到屏幕;
+· 文字预设 — 全力营业中、生日快乐等 10 个(可改
+  presets.py 增删);
+· 颜色 — 8 种预设色,点击立即换色(主题色命令);
+· 场景 — 时钟/游戏/赛博/喵星人等 9 个设备内置场景;
+· 置顶显示 — 面板置顶;
+· 安装 InfLink-rs — 精准进度插件(见下方说明)。
+
+【后台运行】
+关闭面板窗口 = 最小化到系统托盘继续后台运行;
+托盘图标: 单击恢复面板, 右键菜单可退出。
+退出时自动切回时钟场景,不会残留滚动歌词。
+
+【日志】
+运行日志: %LOCALAPPDATA%\NetEaseLyricDriver\driver.log
+
+【已知限制】
+1. 拖动进度条后歌词会重新计时(有偏移):
+   网易云 3.x 更换了架构,BetterNCM/InfLink-rs 插件
+   暂无法注入,系统拿不到真实进度。等 BetterNCM 适配
+   3.x 后,点面板的「安装 InfLink-rs」即可修复。
+   或降级网易云到 2.10.x 使用。
+2. 歌词行超过 16 字会被截断(设备显示上限)。
+3. 与官方 TempoHub 同时运行会互相覆盖屏幕,
+   建议听歌词时关闭 TempoHub。
+
+【存档目录结构】
+D:\NetEaseLyricDriver\存档\
+  main.py            驱动主程序(布局/颜色/待机配置在顶部)
+  gui.py             图形面板(含 InfLink-rs 安装)
+  pixelbar_hid.py    HID 协议(帧格式、命令)
+  netease_lyrics.py  网易云歌词 API 与解析
+  smtc_monitor.py    Windows 媒体会话监听
+  presets.py         预设/场景/颜色目录
+  dist\              已打包的 exe
+  build-env\         Python 3.9 打包环境(重新打包用)
+
+【重新打包】
+cd 存档
+build-env\python.exe -m PyInstaller --onefile --noconsole --windowed ^
+  --name NetEaseLyricDriver --distpath dist --workpath build --specpath build main.py
