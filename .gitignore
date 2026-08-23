@@ -1,0 +1,29 @@
+# ==== Python ====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+*.dist-info/
+
+# ==== PyInstaller 打包产物 ====
+build/
+dist/
+
+# ==== 本地打包环境 (Python 3.9 + PyInstaller + PyQt6) ====
+build-env/
+
+# ==== 虚拟环境 ====
+.venv/
+venv/
+env/
+
+# ==== 运行日志 / 本地数据 ====
+*.log
+存档/
+
+# ==== 编辑器 / 系统文件 ====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
